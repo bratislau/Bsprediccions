@@ -115,17 +115,56 @@ table.taula-fosca tr:hover td { background: #f8f9fa; }
   .barra { font-size: 11px; }
 }
 
-/* ---------- Desplegable amb el mapa ---------- */
-.desplegable { margin-top: 14px; }
-.desplegable summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-                       font-size: 14px; letter-spacing: 1px; color: #3c4043; user-select: none; }
-.desplegable summary::-webkit-details-marker { display: none; }
-.xevro { width: 30px; height: 22px; border: 1px solid #bdc1c6; border-radius: 6px; position: relative; }
+/* ---------- Desplegables de cada partit (RESULTATS i FORMA I H2H) ---------- */
+.pestanyes { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 14px; }
+.pestanya { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 12px;
+            font: inherit; font-size: 14px; letter-spacing: 1px; color: #3c4043; user-select: none; }
+.xevro { width: 30px; height: 22px; border: 1px solid #bdc1c6; border-radius: 6px; position: relative; flex-shrink: 0; }
 .xevro::after { content: ""; position: absolute; left: 10px; top: 4px; width: 7px; height: 7px;
                 border-right: 2px solid #3c4043; border-bottom: 2px solid #3c4043; transform: rotate(45deg); transition: transform .15s; }
-.desplegable[open] .xevro::after { transform: rotate(-135deg); top: 8px; }
-.desplegable summary:hover .xevro { background: #f1f3f4; }
-.desplegable img { display: block; width: 100%; max-width: 480px; margin: 12px auto 0; border-radius: 10px; border: 1px solid #ececec; }
+.pestanya.oberta .xevro::after { transform: rotate(-135deg); top: 8px; }
+.pestanya:hover .xevro { background: #f1f3f4; }
+.panell { display: none; margin-top: 12px; }
+.panell.obert { display: block; }
+.panell img.mapa { display: block; width: 100%; max-width: 480px; margin: 0 auto; border-radius: 10px; border: 1px solid #ececec; }
+
+/* Forma (últims 5 partits) i H2H (últims 4 enfrontaments) */
+.forma { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 750px) { .forma { grid-template-columns: 1fr; } }
+.panell h4 { font-size: 13px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; color: #202124; }
+.panell h4 img, .mini img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+.panell h4 .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bolles { display: flex; gap: 3px; margin-left: auto; }
+.bolla { width: 18px; height: 18px; border-radius: 4px; font-size: 11px; font-weight: 700; color: #fff;
+         display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bolla.V { background: #188038; } .bolla.E { background: #9aa0a6; } .bolla.D { background: #d93025; }
+.mini { display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid #f1f3f4; color: #3c4043; }
+.mini .dt { color: #80868b; width: 60px; flex-shrink: 0; }
+.mini .cf { color: #80868b; width: 12px; flex-shrink: 0; }
+.mini .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.mini .res { font-weight: 600; white-space: nowrap; }
+.h2h { margin-top: 16px; }
+.h2h .mini .loc { justify-content: flex-end; text-align: right; }
+.h2h .mini .eq { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.h2h .mini .eq span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.h2h .mini .res { width: 40px; text-align: center; flex-shrink: 0; }
+.buit-forma { font-size: 12.5px; color: #80868b; margin: 4px 0; }
+
+/* ---------- Capçalera de prediccions amb l'avís legal ---------- */
+.capcalera-pred { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px;
+                  border-bottom: 1px solid #dadce0; padding-bottom: 8px; margin-top: 36px; margin-bottom: 0; }
+.capcalera-pred h2 { border: none; margin: 0; padding: 0; }
+.avis-legal { font-size: 11.5px; line-height: 1.45; color: #5f6368; margin: 0; max-width: 600px; }
+.avis-legal .encert-mitja { display: block; margin-top: 3px; color: #202124; font-weight: 600; }
+
+/* ---------- Peu de pàgina ---------- */
+.peu { margin-top: 56px; border-top: 1px solid #dadce0; padding-top: 24px; }
+.peu-cols { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+.peu-cols > div { min-width: 220px; flex: 1; }
+.peu h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: #202124; }
+.peu p { font-size: 13px; margin: 0; }
+.peu ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.9; }
+.actualitzat { text-align: center; font-size: 11.5px; color: #80868b; margin: 28px 0 8px; }
 ```
 
 ```{r funcions, include=FALSE}
@@ -138,11 +177,321 @@ invisible(lapply(paquets, library, character.only = TRUE))
 
 # ---------- Competicions ----------
 # Per afegir-ne o treure'n, només cal canviar aquesta llista (codis de football-data.org)
+# Del pla gratuït de l'API; s'han deixat fora el Mundial (WC), l'Eurocopa (EC), la Primeira Liga (PPL),
+# el Brasileirão (BSA) i l'Eredivisie (DED).
 lligues <- c("PD"  = "LaLiga",
              "PL"  = "Premier League",
              "SA"  = "Serie A",
              "BL1" = "Bundesliga",
+             "FL1" = "Ligue 1",
+             "ELC" = "Championship",
              "CL"  = "Champions League")
+
+# ==== INICI DEL MODEL ====
+# Tot el model de predicció (Poisson): forces, lambdes, matriu de resultats i pronòstics per jornada.
+# validacio.R llegeix aquest tros (fins a "FI DEL MODEL") per comparar models amb exactament el mateix codi.
+# El model sempre és Poisson; el que canvia entre configuracions és com s'estimen les forces:
+# regularització (shrinkage) i ponderació temporal dels partits.
+
+# ---------- Paràmetres dels models ----------
+# k_lliga:      partits "fictícis" a la força prèvia que s'afegeixen a cada equip (0 = sense regularització).
+#               Amb n partits jugats, el pes de les dades pròpies és n / (n + k_lliga).
+# k_condicio:   partits "fictícis" a la força general de l'equip que s'afegeixen a la força de casa / de fora.
+#               Les dades a casa i a fora són la meitat: així no es tracten com si fossin independents.
+# xi:           ritme d'oblit (per dia). Pes d'un partit = exp(-xi * dies abans de la jornada).
+#               Mitja vida = log(2) / xi dies (xi = 0.004 -> 173 dies). 0 = tots els partits pesen igual.
+# pes_anterior: quant es fia de la temporada anterior com a punt de partida (0 = gens, 1 = del tot).
+#               La força prèvia és 1 + pes_anterior * (força_temporada_anterior - 1).
+# lambda_min/max: límits de seguretat dels gols esperats.
+parametres_models <- list(
+  original = list(nom = "Poisson original", k_lliga = 0, k_condicio = 0, xi = 0, pes_anterior = 0,
+                  lambda_min = 0.05, lambda_max = 6),
+  # Paràmetres ajustats amb validacio.R (20/12/2026): ajust amb 2023/24 i 2024/25, validació amb 2025/26
+  # (7 competicions, 2.419 partits que no s'havien fet servir per ajustar):
+  #   original     -> encert 47,0 % · Brier 0,686 · log loss 1,209 · RPS 0,241
+  #   regularitzat -> encert 50,2 % · Brier 0,608 · log loss 1,015 · RPS 0,210 · calibratge (ECE) 0,092 -> 0,015
+  regularitzat = list(nom = "Poisson", k_lliga = 8, k_condicio = 100, xi = 0.002, pes_anterior = 1,
+                      lambda_min = 0.05, lambda_max = 6)
+)
+
+# ---------- Grups de partits (jornades) ----------
+fases_amb_jornades <- c("REGULAR_SEASON", "LEAGUE_STAGE", "GROUP_STAGE")
+abrev_fases <- c(PLAYOFFS = "PO", LAST_16 = "8a", QUARTER_FINALS = "4ts", SEMI_FINALS = "SF", FINAL = "F")
+ordre_fases <- c(PLAYOFFS = 1, LAST_16 = 2, QUARTER_FINALS = 3, SEMI_FINALS = 4, FINAL = 5)
+
+# Cada partit pertany a un grup: la seva jornada (fase + número de jornada) o, a les eliminatòries
+# sense número de jornada, els partits d'aquella fase que es juguen la mateixa setmana
+# (així l'anada i la tornada són grups diferents).
+assignar_grups <- function(p) {
+  if (nrow(p) == 0) return(p %>% mutate(grup = character(), etiqueta = character(), ordre_col = numeric(),
+                                        ordre_fase = integer(), n_grups_fase = integer()))
+  p %>%
+    arrange(data) %>%
+    group_by(stage, sense_num = is.na(matchday)) %>%
+    mutate(bloc = cumsum(c(TRUE, diff(as.numeric(data)) > 4 * 86400))) %>%
+    ungroup() %>%
+    mutate(grup = ifelse(sense_num, paste0(stage, "#s", bloc), paste0(stage, "#", matchday))) %>%
+    group_by(grup) %>% mutate(inici_grup = min(data)) %>% ungroup() %>%
+    group_by(stage) %>%
+    mutate(ordre_fase = dense_rank(inici_grup), n_grups_fase = n_distinct(grup)) %>%
+    ungroup() %>%
+    mutate(
+      es_jornada = stage %in% fases_amb_jornades & !is.na(matchday),
+      etiqueta = ifelse(es_jornada, paste0("J", matchday),
+                        paste0(coalesce(unname(abrev_fases[stage]), stage),
+                               ifelse(n_grups_fase > 1, paste0("·", ordre_fase), ""))),
+      ordre_col = ifelse(es_jornada, matchday,
+                         1000 + coalesce(unname(ordre_fases[stage]), 6) * 10 + ordre_fase)
+    ) %>%
+    select(-sense_num, -bloc, -inici_grup, -es_jornada)
+}
+
+# Data de tall de cada partit d'una jornada: el primer partit del "nucli" de la jornada
+# (els partits a ±4 dies de la data central). Un partit avançat es talla al seu propi dia.
+# Per pronosticar un partit NOMÉS es poden fer servir partits jugats abans del seu tall.
+talls_jornada <- function(dates) {
+  centre <- median(dates)
+  nucli  <- dates[abs(as.numeric(difftime(dates, centre, units = "days"))) <= 4]
+  if (length(nucli) == 0) return(dates)
+  as.POSIXct(pmin(as.numeric(dates), as.numeric(min(nucli))), origin = "1970-01-01", tz = "UTC")
+}
+
+# Converteix partits en format API (aplanat) en partits jugats per al model
+jugats_de <- function(p) {
+  p <- as.data.frame(p)
+  if (nrow(p) == 0) return(data.frame(id = numeric(), data = as.POSIXct(character(), tz = "UTC"),
+                                      local = character(), visitant = character(), fase = character(),
+                                      gols_local = numeric(), gols_visitant = numeric()))
+  if (!"data" %in% names(p)) p$data <- ymd_hms(p$utcDate, tz = "UTC")
+  ok <- p$status == "FINISHED" & !is.na(p$score.fullTime.home) & !is.na(p$score.fullTime.away) &
+        !is.na(p$homeTeam.name) & !is.na(p$awayTeam.name)
+  p <- p[ok, ]
+  data.frame(id = as.numeric(p$id), data = p$data, local = p$homeTeam.name, visitant = p$awayTeam.name,
+             fase = p$stage, gols_local = as.numeric(p$score.fullTime.home),
+             gols_visitant = as.numeric(p$score.fullTime.away), stringsAsFactors = FALSE)
+}
+
+# ---------- Estimació de les forces ----------
+# Fórmules (sumes ponderades amb w = exp(-xi * dies abans del tall)):
+#   n   = suma de pesos dels partits de l'equip ("partits efectius")
+#   GF, GC = gols marcats / encaixats ponderats
+#   mu  = mitjana ponderada de gols per equip i partit (mu_L: locals, mu_V: visitants)
+#
+#   atac general     = (GF + k·mu·prior_atac) / ((n + k)·mu)
+#   encaixat general = (GC + k·mu·prior_enc)  / ((n + k)·mu)          (defensa = 1 / encaixat)
+#   atac a casa      = (GF_casa + kc·mu_L·atac)     / ((n_casa + kc)·mu_L)
+#   encaixat a casa  = (GC_casa + kc·mu_V·encaixat) / ((n_casa + kc)·mu_V)
+#   atac a fora      = (GF_fora + kc·mu_V·atac)     / ((n_fora + kc)·mu_V)
+#   encaixat a fora  = (GC_fora + kc·mu_L·encaixat) / ((n_fora + kc)·mu_L)
+#
+# Amb k = kc = xi = 0 surten exactament les forces del model original.
+# Amb k > 0 no hi pot haver divisions per zero ni defenses infinites, i un equip amb pocs partits
+# queda a prop de la seva força prèvia; amb molts partits, manen les seves dades.
+estimar_forces <- function(jugats, tall, p, prior = NULL, equips_temporada = NULL) {
+  regularitza <- p$k_lliga > 0
+  if (nrow(jugats) == 0) {
+    # Cap partit jugat: només es pot pronosticar si hi ha força prèvia (temporada anterior)
+    if (is.null(prior) || !regularitza || p$pes_anterior <= 0) stop("Encara no s'ha jugat cap partit")
+    mu_L <- prior$mitjanes$local; mu_V <- prior$mitjanes$visitant
+  } else {
+    dies <- pmax(0, as.numeric(difftime(tall, jugats$data, units = "days")))
+    w <- exp(-p$xi * dies)
+    mu_L <- max(sum(w * jugats$gols_local) / sum(w), 0.05)
+    mu_V <- max(sum(w * jugats$gols_visitant) / sum(w), 0.05)
+  }
+  mu <- (mu_L + mu_V) / 2
+
+  equips <- sort(unique(c(jugats$local, jugats$visitant, if (regularitza) equips_temporada)))
+  ne <- length(equips)
+  suma <- function(x, idx) {
+    r <- numeric(ne)
+    if (length(x) == 0) return(r)
+    s <- rowsum(x, idx)
+    r[as.integer(rownames(s))] <- s[, 1]
+    r
+  }
+  if (nrow(jugats) > 0) {
+    il <- match(jugats$local, equips); iv <- match(jugats$visitant, equips)
+    n_casa <- suma(w, il); gf_casa <- suma(w * jugats$gols_local, il); gc_casa <- suma(w * jugats$gols_visitant, il)
+    n_fora <- suma(w, iv); gf_fora <- suma(w * jugats$gols_visitant, iv); gc_fora <- suma(w * jugats$gols_local, iv)
+  } else {
+    n_casa <- gf_casa <- gc_casa <- n_fora <- gf_fora <- gc_fora <- numeric(ne)
+  }
+  n <- n_casa + n_fora; gf <- gf_casa + gf_fora; gc <- gc_casa + gc_fora
+
+  # Força prèvia: la de la temporada anterior (encongida cap a 1) o la mitjana de la lliga (1)
+  prior_atac <- rep(1, ne); prior_enc <- rep(1, ne)
+  if (!is.null(prior) && p$pes_anterior > 0) {
+    i <- match(equips, prior$equips$equip)
+    base_atac <- ifelse(is.na(i), prior$nou_atac, prior$equips$atac[i])
+    base_enc  <- ifelse(is.na(i), prior$nou_encaixat, prior$equips$encaixat[i])
+    prior_atac <- 1 + p$pes_anterior * (base_atac - 1)
+    prior_enc  <- 1 + p$pes_anterior * (base_enc - 1)
+  }
+
+  k <- p$k_lliga; kc <- p$k_condicio
+  atac     <- (gf + k * mu * prior_atac) / ((n + k) * mu)
+  encaixat <- (gc + k * mu * prior_enc)  / ((n + k) * mu)
+  atac_casa     <- (gf_casa + kc * mu_L * atac)     / ((n_casa + kc) * mu_L)
+  encaixat_casa <- (gc_casa + kc * mu_V * encaixat) / ((n_casa + kc) * mu_V)
+  atac_fora     <- (gf_fora + kc * mu_V * atac)     / ((n_fora + kc) * mu_V)
+  encaixat_fora <- (gc_fora + kc * mu_L * encaixat) / ((n_fora + kc) * mu_L)
+  # Sense partits a casa (o a fora) i sense regularització: es fa servir la força general (com l'original)
+  sense_casa <- n_casa == 0 & kc == 0; sense_fora <- n_fora == 0 & kc == 0
+  atac_casa[sense_casa] <- atac[sense_casa]; encaixat_casa[sense_casa] <- encaixat[sense_casa]
+  atac_fora[sense_fora] <- atac[sense_fora]; encaixat_fora[sense_fora] <- encaixat[sense_fora]
+
+  list(equips = data.frame(equip = equips, n = n, atac = atac, encaixat = encaixat,
+                           atac_casa = atac_casa, encaixat_casa = encaixat_casa,
+                           atac_fora = atac_fora, encaixat_fora = encaixat_fora, stringsAsFactors = FALSE),
+       mitjanes = list(local = mu_L, visitant = mu_V, lliga = mu))
+}
+
+# Força prèvia a partir de la temporada anterior (sencera, sense ponderació temporal).
+# Els equips nous (ascendits, o nous a la Champions) parteixen de la mitjana dels equips
+# que ja no hi són (descendits / eliminats): solen ser els que ocupen el seu lloc.
+prior_temporada_anterior <- function(jugats_anteriors, equips_actuals, p) {
+  if (is.null(jugats_anteriors) || nrow(jugats_anteriors) == 0 || p$pes_anterior <= 0) return(NULL)
+  pa <- modifyList(p, list(xi = 0, pes_anterior = 0))
+  f <- estimar_forces(jugats_anteriors, max(jugats_anteriors$data), pa)
+  sortits <- f$equips$equip[!f$equips$equip %in% equips_actuals]
+  nou_atac <- if (length(sortits)) mean(f$equips$atac[f$equips$equip %in% sortits]) else 1
+  nou_enc  <- if (length(sortits)) mean(f$equips$encaixat[f$equips$equip %in% sortits]) else 1
+  list(equips = f$equips[, c("equip", "atac", "encaixat")], mitjanes = f$mitjanes,
+       nou_atac = nou_atac, nou_encaixat = nou_enc)
+}
+
+# ---------- Gols esperats (lambda) ----------
+# lambda_local    = mu_L · atac_casa(local)  · encaixat_fora(visitant)
+# lambda_visitant = mu_V · atac_fora(visitant) · encaixat_casa(local)
+# (encaixat = 1 / defensa: és la mateixa fórmula que l'original, mitjana × atac / defensa del rival)
+lambdes <- function(i_local, i_visitant, forces, p) {
+  e <- forces$equips
+  ll <- forces$mitjanes$local    * e$atac_casa[i_local]    * e$encaixat_fora[i_visitant]
+  lv <- forces$mitjanes$visitant * e$atac_fora[i_visitant] * e$encaixat_casa[i_local]
+  ll[!is.finite(ll)] <- p$lambda_max; lv[!is.finite(lv)] <- p$lambda_max
+  list(local = pmin(pmax(ll, p$lambda_min), p$lambda_max),
+       visitant = pmin(pmax(lv, p$lambda_min), p$lambda_max))
+}
+
+# ---------- Matriu de Poisson ----------
+# La matriu creix fins que la probabilitat que queda fora (més gols dels que hi caben) és
+# inferior a 'cua' per a cada equip (mínim 0-10). Es comprova que no hi hagi valors negatius
+# i que la massa perduda sigui negligible ABANS de normalitzar.
+matriu_poisson <- function(ll, lv, cua = 1e-6) {
+  stopifnot(is.finite(ll), is.finite(lv), ll > 0, lv > 0)
+  g_max <- max(10, qpois(1 - cua, max(ll, lv)))
+  gols <- 0:g_max
+  m <- outer(dpois(gols, ll), dpois(gols, lv))
+  massa <- sum(m)
+  perduda <- 1 - massa
+  if (any(m < 0) || perduda > 1e-5) stop(sprintf("Matriu incoherent: massa perduda %.2g", perduda))
+  m <- m / massa   # la massa perduda és < 0,001 %: normalitzar no distorsiona res
+  dimnames(m) <- list(gols, gols)
+  list(matriu = m, massa_perduda = perduda)
+}
+
+# 1X2 vectoritzat (mateixa matemàtica que la matriu; el fa servir validacio.R, és molt més ràpid)
+prob_1x2 <- function(ll, lv, g_max = max(15, qpois(1 - 1e-6, max(ll, lv)))) {
+  gols <- 0:g_max
+  pl <- outer(ll, gols, function(l, g) dpois(g, l)); pv <- outer(lv, gols, function(l, g) dpois(g, l))
+  fv <- t(apply(pv, 1, cumsum))                       # P(visitant <= g)
+  menys_v <- cbind(0, fv[, -ncol(fv), drop = FALSE])  # P(visitant < g)
+  p1 <- rowSums(pl * menys_v); px <- rowSums(pl * pv)
+  tot <- rowSums(pl) * rowSums(pv)
+  p2 <- tot - p1 - px
+  cbind(p1 = p1 / tot, px = px / tot, p2 = p2 / tot)
+}
+
+# ---------- Pronòstic d'un partit ----------
+preveure_partit <- function(local, visitant, forces, p) {
+  il <- match(local, forces$equips$equip); iv <- match(visitant, forces$equips$equip)
+  if (is.na(il) || is.na(iv)) stop("No hi ha estadístiques disponibles per a algun equip")
+  l <- lambdes(il, iv, forces, p)
+  mp <- matriu_poisson(l$local, l$visitant)
+  matriu <- mp$matriu
+  millor <- which(matriu == max(matriu), arr.ind = TRUE)[1, ]
+  gols <- as.integer(rownames(matriu))
+  vict_local    <- sum(matriu[row(matriu) >  col(matriu)])
+  empat         <- sum(matriu[row(matriu) == col(matriu)])
+  vict_visitant <- sum(matriu[row(matriu) <  col(matriu)])
+  stopifnot(abs(vict_local + empat + vict_visitant - 1) < 1e-9)
+  probabilitats <- c("Victòria local" = vict_local, "Empat" = empat, "Victòria visitant" = vict_visitant)
+  list(lambda_local = l$local, lambda_visitant = l$visitant,
+       matriu = matriu, massa_perduda = mp$massa_perduda,
+       resultat = paste0(gols[millor[1]], "-", gols[millor[2]]),
+       gols_local = gols[millor[1]], gols_visitant = gols[millor[2]],
+       probabilitat = max(matriu),
+       vict_local = vict_local, empat = empat, vict_visitant = vict_visitant,
+       guanyador = names(which.max(probabilitats)))
+}
+
+# ---------- Pronòstics d'una jornada ----------
+# Cada partit es pronostica NOMÉS amb els partits acabats abans del seu tall (vegeu talls_jornada)
+# i sense els partits de la mateixa jornada. La ponderació temporal es compta des del tall.
+preveure_jornada <- function(jornada, partits_jugats, p, prior = NULL, equips_temporada = NULL) {
+  if (nrow(jornada) == 0) return(list())
+  talls  <- talls_jornada(jornada$data)
+  previs <- partits_jugats[!partits_jugats$id %in% jornada$id, ]
+  forces_per_tall <- list()   # les forces només es calculen una vegada per data de tall
+  lapply(seq_len(nrow(jornada)), function(i) {
+    clau <- format(talls[i], "%Y%m%d%H%M%S")
+    if (is.null(forces_per_tall[[clau]]))
+      forces_per_tall[[clau]] <<- tryCatch(
+        estimar_forces(previs[previs$data < talls[i], ], talls[i], p, prior, equips_temporada),
+        error = function(e) NA)
+    f <- forces_per_tall[[clau]]
+    if (!is.list(f)) return(NULL)
+    tryCatch(preveure_partit(jornada$homeTeam.name[i], jornada$awayTeam.name[i], f, p),
+             error = function(e) NULL)
+  })
+}
+
+# ---------- Mètriques de qualitat de les probabilitats ----------
+# p: matriu (n x 3) amb p1, px, p2; real: "1", "X" o "2"
+metriques <- function(p, real) {
+  y <- cbind(real == "1", real == "X", real == "2") * 1
+  p_real <- rowSums(p * y)
+  acum_p <- cbind(p[, 1], p[, 1] + p[, 2]); acum_y <- cbind(y[, 1], y[, 1] + y[, 2])
+  c(partits = length(real),
+    encert = mean(max.col(p, ties.method = "first") == max.col(y)),
+    brier  = mean(rowSums((p - y)^2)),                     # 0 = perfecte; repartir 1/3 a tot = 0,667
+    logloss = mean(-log(pmax(p_real, 1e-15))),             # 0 = perfecte; repartir 1/3 a tot = 1,099
+    rps    = mean(rowSums((acum_p - acum_y)^2) / 2))        # Ranked Probability Score (té en compte l'ordre 1-X-2)
+}
+
+# ==== FI DEL MODEL ====
+
+# ---------- Model actiu ----------
+# Quin model fa els pronòstics de la web: "original" o "regularitzat" (paràmetres a parametres_models).
+# El nom del model es desa amb cada pronòstic de l'històric: els pronòstics antics conserven
+# el model amb què es van fer.
+model_actiu  <- "regularitzat"
+param_model  <- parametres_models[[model_actiu]]
+model_actual <- param_model$nom
+
+# ---------- Fitxers ----------
+# historic_prediccions.csv: pronòstics desats, al costat d'aquest .Rmd (el workflow de GitHub en fa commit)
+# historic.html: pàgina amb el percentatge d'encert per jornada; va a la carpeta de la web
+#                (BSP_DIR_WEB; al workflow és _site, la mateixa que l'output_dir de render)
+dir_web <- Sys.getenv("BSP_DIR_WEB", ".")
+dir.create(dir_web, showWarnings = FALSE, recursive = TRUE)
+fitxer_historic   <- "historic_prediccions.csv"
+pagina_historic   <- "historic.html"
+# Pàgina principal (per a l'enllaç de tornada des de l'històric):
+# al teu ordinador, el nom del .Rmd amb .html (analisi_resultats.html);
+# al workflow de GitHub, index.html (es defineix a BSP_PAGINA_PRINCIPAL).
+entrada_rmd <- knitr::current_input()
+pagina_principal <- Sys.getenv("BSP_PAGINA_PRINCIPAL",
+  if (is.null(entrada_rmd)) "index.html" else sub("\\.[Rr]md$", ".html", basename(entrada_rmd)))
+
+# Temporades anteriors: es descarreguen una sola vegada i es desen al repositori
+# (de moment s'utilitzen per a la forma i els H2H de cada partit)
+n_temporades_passades  <- 3
+fitxer_passades        <- "temporades_passades.csv"          # partits de les temporades anteriors
+fitxer_passades_estat  <- "temporades_passades_estat.csv"    # quines s'han descarregat (o no estan disponibles)
+
+moment_actualitzacio <- Sys.time()
 
 # ---------- Connexió amb l'API ----------
 # La clau no s'escriu aquí: es llegeix de la variable d'entorn FOOTBALL_API_KEY.
@@ -153,10 +502,19 @@ lligues <- c("PD"  = "LaLiga",
 api_key <- Sys.getenv("FOOTBALL_API_KEY")
 if (api_key == "") stop("Falta la clau de l'API: defineix la variable d'entorn FOOTBALL_API_KEY")
 
-obtenir_partits <- function(codi) {
-  url <- paste0("https://api.football-data.org/v4/competitions/", codi, "/matches")
+# El pla gratuït permet 10 peticions per minut: amb 10 competicions, s'espaien les peticions
+# (6,5 s entre una i l'altra) per no arribar al límit.
+estat_api <- new.env()
+estat_api$ultima <- Sys.time() - 60
+
+obtenir_partits <- function(codi, temporada = NULL) {
+  url <- paste0("https://api.football-data.org/v4/competitions/", codi, "/matches",
+                if (!is.null(temporada)) paste0("?season=", temporada) else "")
+  espera <- 6.5 - as.numeric(difftime(Sys.time(), estat_api$ultima, units = "secs"))
+  if (espera > 0) Sys.sleep(espera)
+  estat_api$ultima <- Sys.time()
   resposta <- GET(url, add_headers("X-Auth-Token" = api_key))
-  # El pla gratuït permet 10 peticions per minut: si se supera, s'espera un minut i es torna a provar
+  # Si tot i així se supera el límit, s'espera un minut i es torna a provar
   if (status_code(resposta) == 429) {
     Sys.sleep(61)
     resposta <- GET(url, add_headers("X-Auth-Token" = api_key))
@@ -167,6 +525,66 @@ obtenir_partits <- function(codi) {
        emblema = dades$competition$emblem)
 }
 
+# ---------- Temporades anteriors ----------
+columnes_passades <- c(lliga = "character", any = "integer", id = "numeric", utcDate = "character",
+                       status = "character", matchday = "integer", stage = "character",
+                       homeTeam.id = "numeric", homeTeam.name = "character", homeTeam.shortName = "character",
+                       homeTeam.crest = "character", awayTeam.id = "numeric", awayTeam.name = "character",
+                       awayTeam.shortName = "character", awayTeam.crest = "character",
+                       score.fullTime.home = "numeric", score.fullTime.away = "numeric",
+                       season.startDate = "character", season.endDate = "character")
+columnes_estat <- c(lliga = "character", any = "integer", estat = "character", data = "character")
+
+taula_buida <- function(columnes) as_tibble(lapply(columnes, function(tipus) vector(tipus, 0)))
+
+llegir_csv <- function(fitxer, columnes) {
+  if (!file.exists(fitxer)) return(taula_buida(columnes))
+  as_tibble(read.csv(fitxer, colClasses = columnes, na.strings = c("NA", ""), encoding = "UTF-8"))
+}
+
+# Es queda només amb les columnes que fan falta (les que no hi siguin, en blanc)
+seleccionar_passades <- function(p, codi, any) {
+  p <- as.data.frame(p)
+  p$lliga <- codi
+  p$any <- any
+  for (col in names(columnes_passades)) if (!col %in% names(p)) p[[col]] <- NA
+  as_tibble(map2(p[names(columnes_passades)], columnes_passades,
+                 function(x, tipus) suppressWarnings(methods::as(x, tipus))))
+}
+
+# Descarrega les temporades anteriors que encara no estan desades.
+# Una temporada que l'API no deixa veure (error 403) es marca com a no disponible i no es torna a demanar.
+descarregar_passades <- function(codi, any_actual) {
+  for (any in any_actual - seq_len(n_temporades_passades)) {
+    if (any(magatzem$estat$lliga == codi & magatzem$estat$any == any)) next
+    d <- tryCatch(obtenir_partits(codi, any), error = function(e) e)
+    if (inherits(d, "error")) {
+      if (grepl("403", conditionMessage(d)))
+        magatzem$estat <- bind_rows(magatzem$estat, tibble(lliga = codi, any = as.integer(any),
+                                    estat = "no disponible", data = format(Sys.Date())))
+      next   # qualsevol altre error: es tornarà a provar la propera vegada
+    }
+    magatzem$passades <- bind_rows(magatzem$passades, seleccionar_passades(d$partits, codi, any))
+    magatzem$estat <- bind_rows(magatzem$estat, tibble(lliga = codi, any = as.integer(any),
+                                estat = "ok", data = format(Sys.Date())))
+  }
+}
+
+# Partits acabats en format curt, per a la forma i els H2H
+partits_acabats <- function(p) {
+  p <- as.data.frame(p)
+  for (col in c("homeTeam.id", "awayTeam.id", "homeTeam.shortName", "awayTeam.shortName",
+                "homeTeam.crest", "awayTeam.crest")) if (!col %in% names(p)) p[[col]] <- NA
+  p %>%
+    filter(status == "FINISHED", !is.na(score.fullTime.home), !is.na(score.fullTime.away)) %>%
+    transmute(id = as.numeric(id), data = ymd_hms(utcDate, tz = "UTC"),
+              local_id = as.numeric(homeTeam.id), local = homeTeam.name,
+              local_curt = coalesce(homeTeam.shortName, homeTeam.name), local_escut = coalesce(homeTeam.crest, ""),
+              visitant_id = as.numeric(awayTeam.id), visitant = awayTeam.name,
+              visitant_curt = coalesce(awayTeam.shortName, awayTeam.name), visitant_escut = coalesce(awayTeam.crest, ""),
+              gols_local = as.numeric(score.fullTime.home), gols_visitant = as.numeric(score.fullTime.away))
+}
+
 # ---------- Noms de les fases (Champions) ----------
 noms_fases <- c(LEAGUE_STAGE = "Fase lliga", GROUP_STAGE = "Fase de grups",
                 PLAYOFFS = "Play-off", LAST_16 = "Vuitens de final",
@@ -174,7 +592,7 @@ noms_fases <- c(LEAGUE_STAGE = "Fase lliga", GROUP_STAGE = "Fase de grups",
                 FINAL = "Final")
 
 # ---------- Força ofensiva i defensiva a partir d'uns partits jugats ----------
-calcular_forces <- function(partits_jugats) {
+calcular_forces <- function(partits_jugats, prior = NULL, equips_temporada = NULL) {
 
   if (nrow(partits_jugats) == 0) stop("Encara no s'ha jugat cap partit")
 
@@ -200,11 +618,6 @@ calcular_forces <- function(partits_jugats) {
     mutate(Pos = row_number()) %>%
     select(equip, Pos, Pts, DG)
 
-  # Mitjanes de la competició
-  mitjana_local    <- mean(partits_jugats$gols_local)      # gols per partit dels locals
-  mitjana_visitant <- mean(partits_jugats$gols_visitant)   # gols per partit dels visitants
-  mitjana_lliga    <- mean(c(partits_jugats$gols_local, partits_jugats$gols_visitant))
-
   # Estadístiques per equip: total, a casa i a fora
   totals <- estadistiques %>%
     group_by(equip) %>%
@@ -220,40 +633,38 @@ calcular_forces <- function(partits_jugats) {
     group_by(equip) %>%
     summarise(PJ_fora = n(), GF_fora = sum(GF), GC_fora = sum(GC), .groups = "drop")
 
-  # Força ofensiva i defensiva
+  # Força ofensiva i defensiva: les calcula el model (estimar_forces), amb els seus paràmetres.
   # En tots dos casos, un valor més gran que 1 és millor que la mitjana.
-  # Atac    = gols marcats per partit de l'equip / gols marcats per partit de mitjana
-  # Defensa = gols encaixats per partit de mitjana / gols encaixats per partit de l'equip
-  #
-  # General: comparat amb la mitjana de la competició (locals i visitants junts)
-  # A casa:  l'atac es compara amb els gols que marquen els locals de mitjana
-  #          i la defensa amb els gols que encaixen els locals de mitjana
-  # A fora:  l'atac es compara amb els gols que marquen els visitants de mitjana
-  #          i la defensa amb els gols que encaixen els visitants de mitjana
-  # Si un equip encara no ha jugat cap partit a casa (o a fora), es fa servir la seva força general.
-  # Si un equip no ha encaixat cap gol, la defensa és infinita (Inf): als gols esperats
-  # del rival això dona 0, que després queda limitat al mínim de 0,05.
-  encaixats_casa <- mitjana_visitant   # el que encaixen els locals = el que marquen els visitants
-  encaixats_fora <- mitjana_local      # el que encaixen els visitants = el que marquen els locals
+  # Atac = gols marcats respecte a la mitjana; defensa = 1 / gols encaixats respecte a la mitjana.
+  # Al model original, un equip que no ha encaixat cap gol té defensa infinita (Inf).
+  model <- estimar_forces(partits_jugats, Sys.time(), param_model, prior, equips_temporada)
+  forces_model <- model$equips %>%
+    transmute(equip, atac, defensa = 1 / encaixat, atac_casa, defensa_casa = 1 / encaixat_casa,
+              atac_fora, defensa_fora = 1 / encaixat_fora)
 
   equips <- totals %>%
     left_join(classificacio, by = "equip") %>%
     left_join(a_casa, by = "equip") %>%
     left_join(a_fora, by = "equip") %>%
-    mutate(across(c(PJ_casa, GF_casa, GC_casa, PJ_fora, GF_fora, GC_fora), ~ coalesce(.x, 0)),
-           GF_partit = GF / PJ,
-           GC_partit = GC / PJ) %>%
-    mutate(
-      atac    = GF_partit / mitjana_lliga,
-      defensa = mitjana_lliga / GC_partit,
-      atac_casa    = ifelse(PJ_casa > 0, (GF_casa / PJ_casa) / mitjana_local,    atac),
-      defensa_casa = ifelse(PJ_casa > 0, encaixats_casa / (GC_casa / PJ_casa),   defensa),
-      atac_fora    = ifelse(PJ_fora > 0, (GF_fora / PJ_fora) / mitjana_visitant, atac),
-      defensa_fora = ifelse(PJ_fora > 0, encaixats_fora / (GC_fora / PJ_fora),   defensa)
-    )
+    mutate(across(c(PJ_casa, GF_casa, GC_casa, PJ_fora, GF_fora, GC_fora), ~ coalesce(.x, 0))) %>%
+    left_join(forces_model, by = "equip")
 
-  list(equips = equips,
-       mitjanes = list(local = mitjana_local, visitant = mitjana_visitant, lliga = mitjana_lliga))
+  list(equips = equips, mitjanes = model$mitjanes)
+}
+
+# ---------- Grups de partits (jornades) ----------
+# assignar_grups() és a la secció del model. El mateix grup serveix per triar la jornada actual i per fer
+# les columnes de l'històric.
+titol_grup <- function(m) {   # m: un partit (una fila) del grup
+  if (m$stage %in% fases_amb_jornades && !is.na(m$matchday)) {
+    titol <- paste("Jornada", m$matchday)
+    if (m$stage != "REGULAR_SEASON" && m$stage %in% names(noms_fases))
+      titol <- paste0(titol, " (", tolower(noms_fases[[m$stage]]), ")")
+  } else {
+    titol <- if (m$stage %in% names(noms_fases)) noms_fases[[m$stage]] else m$stage
+    if (m$n_grups_fase == 2) titol <- paste0(titol, if (m$ordre_fase == 1) " (anada)" else " (tornada)")
+  }
+  titol
 }
 
 # ---------- Jornada actual ----------
@@ -266,47 +677,90 @@ estats_pendents <- c("SCHEDULED", "TIMED", "IN_PLAY", "PAUSED", "LIVE", "SUSPEND
 estats_no_jugats <- c("POSTPONED", "CANCELLED")
 
 triar_jornada <- function(partits_api) {
-  partits_api <- partits_api %>% filter(!is.na(homeTeam.name), !is.na(awayTeam.name))
-
   pendents <- partits_api %>%
     filter(status %in% estats_pendents,
-           data >= Sys.time() - hours(4)) %>%   # marge per als partits que s'estan jugant
-    arrange(data)
+           data >= Sys.time() - hours(4))      # marge per als partits que s'estan jugant
 
-  if (nrow(pendents) == 0) return(list(jornada = pendents[0, ], titol = NULL))
+  if (nrow(pendents) == 0) return(list(jornada = partits_api[0, ], titol = NULL))
 
-  if (!is.na(pendents$matchday[1])) {
-    candidates <- partits_api %>%
-      filter(!is.na(matchday), matchday %in% pendents$matchday) %>%
-      group_by(matchday, stage) %>%
-      summarise(centre = median(data), .groups = "drop") %>%
-      mutate(distancia = abs(as.numeric(difftime(centre, Sys.time(), units = "hours")))) %>%
-      arrange(distancia)
-    primer <- pendents %>%
-      filter(matchday == candidates$matchday[1], stage == candidates$stage[1]) %>%
-      slice(1)
-  } else {
-    primer <- pendents[1, ]
-  }
+  candidates <- partits_api %>%
+    filter(grup %in% pendents$grup) %>%
+    group_by(grup) %>%
+    summarise(centre = median(data), .groups = "drop") %>%
+    mutate(distancia = abs(as.numeric(difftime(centre, Sys.time(), units = "hours")))) %>%
+    arrange(distancia)
 
-  if (!is.na(primer$matchday)) {
-    jornada <- partits_api %>% filter(matchday == primer$matchday, stage == primer$stage)
-    titol <- paste("Jornada", primer$matchday)
-    if (primer$stage != "REGULAR_SEASON" && primer$stage %in% names(noms_fases))
-      titol <- paste0(titol, " (", tolower(noms_fases[[primer$stage]]), ")")
-  } else {
-    # Eliminatòries sense número de jornada: els partits d'aquesta fase de la mateixa setmana
-    jornada <- partits_api %>% filter(stage == primer$stage,
-                                      data >= primer$data - days(3),
-                                      data <= primer$data + days(7))
-    titol <- if (primer$stage %in% names(noms_fases)) noms_fases[[primer$stage]] else primer$stage
-  }
+  jornada <- partits_api %>% filter(grup == candidates$grup[1]) %>% arrange(data)
+  list(jornada = jornada, titol = titol_grup(jornada[1, ]))
+}
 
-  list(jornada = jornada %>% arrange(data), titol = titol)
+# ---------- Pronòstics d'una jornada ----------
+# talls_jornada() i preveure_jornada() són a la secció del model: cada partit es pronostica només amb
+# els partits acabats abans de començar la jornada (sense data leakage).
+
+# ---------- Històric de pronòstics ----------
+columnes_historic <- c(lliga = "character", temporada = "character", grup = "character",
+                       etiqueta = "character", ordre_col = "numeric", id = "numeric",
+                       data = "character", local = "character", visitant = "character",
+                       model = "character", p1 = "numeric", px = "numeric", p2 = "numeric",
+                       gols_pron_local = "numeric", gols_pron_visitant = "numeric",
+                       pronostic = "character", res_local = "numeric", res_visitant = "numeric",
+                       real = "character", encert = "logical", origen = "character")
+historic_buit <- as_tibble(lapply(columnes_historic, function(tipus) vector(tipus, 0)))
+
+llegir_historic <- function(fitxer) {
+  if (!file.exists(fitxer)) return(historic_buit)
+  as_tibble(read.csv(fitxer, colClasses = columnes_historic, na.strings = c("NA", ""),
+                     encoding = "UTF-8"))
+}
+
+resultat_1x2 <- function(gl, gv) case_when(is.na(gl) | is.na(gv) ~ NA_character_,
+                                           gl > gv ~ "1", gl < gv ~ "2", TRUE ~ "X")
+codi_1x2 <- c("Victòria local" = "1", "Empat" = "X", "Victòria visitant" = "2")
+
+etiqueta_temporada <- function(inici, final) {
+  a1 <- substr(inici, 1, 4); a2 <- substr(final, 1, 4)
+  if (is.na(a1)) return("")
+  if (is.na(a2) || a1 == a2) a1 else paste0(a1, "/", substr(a2, 3, 4))
+}
+
+# Converteix els pronòstics d'uns partits en files de l'històric
+taula_prediccions <- function(jornada, prediccions, codi, temporada, origen) {
+  ok <- !map_lgl(prediccions, is.null)
+  if (length(ok) == 0 || !any(ok)) return(historic_buit)
+  j  <- jornada[ok, ]
+  pr <- prediccions[ok]
+  acabat <- j$status == "FINISHED"
+  tibble(lliga = codi, temporada = temporada, grup = j$grup, etiqueta = j$etiqueta,
+         ordre_col = as.numeric(j$ordre_col), id = as.numeric(j$id),
+         data = format(j$data, "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
+         local = j$homeTeam.name, visitant = j$awayTeam.name, model = model_actual,
+         p1 = map_dbl(pr, "vict_local"), px = map_dbl(pr, "empat"), p2 = map_dbl(pr, "vict_visitant"),
+         gols_pron_local = map_dbl(pr, "gols_local"), gols_pron_visitant = map_dbl(pr, "gols_visitant"),
+         pronostic = unname(codi_1x2[map_chr(pr, "guanyador")]),
+         res_local    = ifelse(acabat, suppressWarnings(as.numeric(j$score.fullTime.home)), NA_real_),
+         res_visitant = ifelse(acabat, suppressWarnings(as.numeric(j$score.fullTime.away)), NA_real_)) %>%
+    mutate(real = resultat_1x2(res_local, res_visitant),
+           encert = ifelse(is.na(real), NA, real == pronostic),
+           origen = origen)
+}
+
+# Ajunta l'històric desat amb els pronòstics nous:
+#  - un pronòstic ja desat no es torna a calcular mai (queda congelat, amb el model amb què es va fer),
+#  - només se n'actualitza el resultat real quan el partit s'acaba.
+actualitzar_historic <- function(desat, nou, resultats_api) {
+  bind_rows(desat, nou %>% anti_join(desat, by = c("lliga", "id"))) %>%
+    left_join(resultats_api %>% rename(nou_l = res_local, nou_v = res_visitant), by = c("lliga", "id")) %>%
+    mutate(res_local = coalesce(nou_l, res_local),
+           res_visitant = coalesce(nou_v, res_visitant),
+           real = resultat_1x2(res_local, res_visitant),
+           encert = ifelse(is.na(real), NA, real == pronostic)) %>%
+    select(all_of(names(columnes_historic))) %>%
+    arrange(lliga, data)
 }
 
 # ---------- Anàlisi d'una competició ----------
-analitzar <- function(partits) {
+analitzar <- function(partits, codi, ids_desats, passades_lliga = NULL) {
 
   # Escuts i noms curts
   escuts <- bind_rows(
@@ -318,7 +772,11 @@ analitzar <- function(partits) {
     distinct(nom, .keep_all = TRUE)
 
   partits_api <- as_tibble(partits) %>%
-    mutate(data = ymd_hms(utcDate, tz = "UTC"))
+    filter(!is.na(homeTeam.name), !is.na(awayTeam.name)) %>%   # eliminatòries amb rivals per decidir
+    mutate(data = ymd_hms(utcDate, tz = "UTC")) %>%
+    assignar_grups()
+
+  temporada <- etiqueta_temporada(partits$season.startDate[1], partits$season.endDate[1])
 
   # Partits jugats
   partits_jugats <- partits_api %>%
@@ -326,89 +784,61 @@ analitzar <- function(partits) {
            !is.na(score.fullTime.home),
            !is.na(score.fullTime.away)) %>%
     transmute(id,
+              data,
               local = homeTeam.name,
               visitant = awayTeam.name,
               fase = stage,
               gols_local = as.numeric(score.fullTime.home),
               gols_visitant = as.numeric(score.fullTime.away))
 
-  # Taula: amb tots els partits jugats fins ara
-  forces <- calcular_forces(partits_jugats)
+  # Força prèvia: la temporada anterior (si el model la fa servir i està descarregada)
+  equips_temporada <- unique(c(partits_api$homeTeam.name, partits_api$awayTeam.name))
+  any_actual <- suppressWarnings(as.integer(substr(partits$season.startDate[1], 1, 4)))
+  anterior <- if (!is.null(passades_lliga) && nrow(passades_lliga) > 0 && !is.na(any_actual))
+    jugats_de(passades_lliga[passades_lliga$any == any_actual - 1, ]) else NULL
+  prior <- prior_temporada_anterior(anterior, equips_temporada, param_model)
 
-  # Jornada actual
+  # Taula: amb tots els partits jugats fins ara
+  forces <- calcular_forces(partits_jugats, prior, equips_temporada)
+
+  # Jornada actual i els seus pronòstics
   j <- triar_jornada(partits_api)
   jornada <- j$jornada
-
-  # Prediccions: amb els partits d'abans de la jornada, perquè el pronòstic no canviï
-  # quan es van jugant els partits de la jornada (i es pugui comparar amb el resultat real)
-  forces_previes <- tryCatch(calcular_forces(partits_jugats %>% filter(!id %in% jornada$id)),
-                             error = function(e) forces)
-
-  # Si a algun equip li falten dades, el partit se salta
-  prediccions <- map2(jornada$homeTeam.name, jornada$awayTeam.name,
-                      ~ tryCatch(preveure_partit(.x, .y, forces_previes$equips, forces_previes$mitjanes),
-                                 error = function(e) NULL))
+  prediccions <- preveure_jornada(jornada, partits_jugats, param_model, prior, equips_temporada)
   amb_dades <- !map_lgl(prediccions, is.null)
 
-  list(escuts = escuts, equips = forces$equips, mitjanes = forces$mitjanes,
+  # Històric: pronòstics de la jornada actual ("en directe") i, per als partits acabats que
+  # encara no són a l'històric desat, pronòstics calculats a posteriori ("retroactiu")
+  # amb el mateix criteri (només amb els partits jugats abans de la jornada).
+  grups_retro <- partits_api %>%
+    filter(status == "FINISHED", !id %in% ids_desats, !grup %in% jornada$grup) %>%
+    pull(grup) %>% unique()
+  retro <- map(grups_retro, function(g) {
+    jg <- partits_api %>% filter(grup == g)
+    taula_prediccions(jg, preveure_jornada(jg, partits_jugats, param_model, prior, equips_temporada),
+                      codi, temporada, "retroactiu") %>%
+      filter(!is.na(real))
+  })
+  historic_nou <- bind_rows(c(list(historic_buit,
+                                   taula_prediccions(jornada, prediccions, codi, temporada, "en directe")),
+                              retro))
+
+  # Tots els partits acabats (aquesta temporada i les anteriors), per a la forma i els H2H
+  partits_forma <- bind_rows(partits_acabats(partits),
+                             if (!is.null(passades_lliga) && nrow(passades_lliga) > 0) partits_acabats(passades_lliga)) %>%
+    distinct(id, .keep_all = TRUE)
+
+  list(escuts = escuts, equips = forces$equips, mitjanes = forces$mitjanes, temporada = temporada,
+       partits_forma = partits_forma,
        jornada = jornada[amb_dades, ], prediccions = prediccions[amb_dades],
-       sense_dades = sum(!amb_dades), titol_jornada = j$titol)
+       sense_dades = sum(!amb_dades), titol_jornada = j$titol,
+       historic_nou = historic_nou,
+       resultats_api = partits_jugats %>% transmute(lliga = codi, id = as.numeric(id),
+                                                    res_local = gols_local, res_visitant = gols_visitant))
 }
 
 # ---------- Funció de predicció (Poisson) ----------
-preveure_partit <- function(local, visitant, equips, mitjanes) {
-
-  equip_local    <- equips %>% filter(equip == local)
-  equip_visitant <- equips %>% filter(equip == visitant)
-
-  if (nrow(equip_local) == 0 || nrow(equip_visitant) == 0) {
-    stop("No hi ha estadístiques disponibles per a algun equip")
-  }
-
-  # Gols esperats = mitjana de la competició (local o visitant)
-  #                × atac de l'equip en aquesta condició
-  #                / defensa del rival en la condició contrària
-  #                  (com millor és la defensa, menys gols)
-  lambda_local <- mitjanes$local *
-    equip_local$atac_casa /
-    equip_visitant$defensa_fora
-
-  lambda_visitant <- mitjanes$visitant *
-    equip_visitant$atac_fora /
-    equip_local$defensa_casa
-
-  lambda_local    <- max(0.05, min(lambda_local, 6))
-  lambda_visitant <- max(0.05, min(lambda_visitant, 6))
-
-  gols <- 0:10
-  matriu <- outer(gols, gols, function(x, y) dpois(x, lambda_local) * dpois(y, lambda_visitant))
-
-  # Noms numèrics a files i columnes (així els mapes mostren 0,1,2... i no A,B,C...)
-  dimnames(matriu) <- list(gols, gols)
-
-  millor <- which(matriu == max(matriu), arr.ind = TRUE)[1, ]
-  resultat <- paste0(gols[millor[1]], "-", gols[millor[2]])
-
-  vict_local    <- sum(matriu[row(matriu) >  col(matriu)])
-  empat         <- sum(matriu[row(matriu) == col(matriu)])
-  vict_visitant <- sum(matriu[row(matriu) <  col(matriu)])
-
-  probabilitats <- c("Victòria local" = vict_local,
-                     "Empat" = empat,
-                     "Victòria visitant" = vict_visitant)
-
-  list(lambda_local = lambda_local,
-       lambda_visitant = lambda_visitant,
-       matriu = matriu,
-       resultat = resultat,
-       gols_local = gols[millor[1]],
-       gols_visitant = gols[millor[2]],
-       probabilitat = max(matriu),
-       vict_local = vict_local,
-       empat = empat,
-       vict_visitant = vict_visitant,
-       guanyador = names(which.max(probabilitats)))
-}
+# preveure_partit() és a la secció del model.
 
 # ---------- Dia i hora en format català (hora de Madrid) ----------
 # Si l'hora encara no és oficial (estat SCHEDULED), l'API posa una hora provisional: no es mostra
@@ -459,15 +889,17 @@ html_taula <- function(a) {
                               align = c("c", "l", rep("c", 11)),
                               table.attr = 'class="taula-fosca"')),
     '</div>',
-    sprintf('<p class="llegenda">Ordre de classificació: punts, diferència de gols i gols a favor. Mitjana: %.2f gols per equip i partit (locals: %.2f, visitants: %.2f). Les columnes de casa i fora es comparen amb la mitjana corresponent. <span class="bo">Verd</span>: millor que la mitjana (valor &ge; 1; en defensa, vol dir que encaixa menys que la mitjana). <span class="dolent">Vermell</span>: pitjor que la mitjana.</p>',
-            a$mitjanes$lliga, a$mitjanes$local, a$mitjanes$visitant)
+    sprintf('<p class="llegenda">Ordre de classificació: punts, diferència de gols i gols a favor. Mitjana: %.2f gols per equip i partit (locals: %.2f, visitants: %.2f). Les columnes de casa i fora es comparen amb la mitjana corresponent. <span class="bo">Verd</span>: millor que la mitjana (valor &ge; 1; en defensa, vol dir que encaixa menys que la mitjana). <span class="dolent">Vermell</span>: pitjor que la mitjana.%s</p>',
+            a$mitjanes$lliga, a$mitjanes$local, a$mitjanes$visitant,
+            if (param_model$k_lliga > 0) sprintf(' Model: %s. Les forces combinen les dades de l\'equip amb una força prèvia (la mitjana o la temporada anterior) segons els partits jugats, i els partits recents pesen més; per això poden no coincidir exactament amb els gols per partit.', param_model$nom) else "")
   )
 }
 
 # ---------- Mapa de probabilitat d'un partit ----------
 # Es desa com a imatge i s'insereix dins el desplegable de la targeta
 html_mapa <- function(p) {
-  dades_grafic <- as.data.frame(as.table(p$matriu))
+  # El mapa mostra de 0 a 10 gols (la matriu pot ser més gran perquè no es perdi probabilitat)
+  dades_grafic <- as.data.frame(as.table(p$matriu[1:11, 1:11]))
   names(dades_grafic) <- c("Gols_local", "Gols_visitant", "Probabilitat")
 
   maxim <- max(dades_grafic$Probabilitat)
@@ -497,7 +929,58 @@ html_mapa <- function(p) {
 
   fitxer <- tempfile(fileext = ".png")
   ggsave(fitxer, graf, width = 6, height = 6, dpi = 120, bg = "#ffffff")
-  sprintf('<img src="%s" alt="Mapa de probabilitat">', knitr::image_uri(fitxer))
+  sprintf('<img class="mapa" src="%s" alt="Mapa de probabilitat">', knitr::image_uri(fitxer))
+}
+
+# ---------- Forma (últims 5 partits) i H2H (últims 4 enfrontaments) ----------
+# Només partits d'aquesta competició (aquesta temporada i les anteriors desades) jugats ABANS del partit.
+img_escut <- function(url) if (is.na(url) || url == "") "" else sprintf('<img src="%s">', url)
+data_curta <- function(d) format(with_tz(d, "Europe/Madrid"), "%d/%m/%y")
+
+html_forma <- function(a, i) {
+  m <- a$jornada[i, ]
+  previs <- a$partits_forma %>% filter(data < m$data, id != m$id)
+  # S'identifica cada equip pel seu id (i pel nom si l'id no hi és)
+  es_equip <- function(id_col, nom_col, id, nom) if (!is.na(id)) !is.na(id_col) & id_col == id else nom_col == nom
+  id_lo <- if ("homeTeam.id" %in% names(m)) as.numeric(m$homeTeam.id) else NA
+  id_vi <- if ("awayTeam.id" %in% names(m)) as.numeric(m$awayTeam.id) else NA
+
+  columna_equip <- function(id_eq, nom_eq) {
+    eq <- info_equip(nom_eq, a$escuts)
+    ps <- previs %>%
+      filter(es_equip(local_id, local, id_eq, nom_eq) | es_equip(visitant_id, visitant, id_eq, nom_eq)) %>%
+      arrange(desc(data)) %>% head(5)
+    if (nrow(ps) == 0)
+      return(paste0('<div><h4>', img_escut(eq$escut), '<span class="nm">', eq$curt, '</span></h4>',
+                    '<p class="buit-forma">Sense partits anteriors.</p></div>'))
+    a_casa <- es_equip(ps$local_id, ps$local, id_eq, nom_eq)
+    gf <- ifelse(a_casa, ps$gols_local, ps$gols_visitant)
+    gc <- ifelse(a_casa, ps$gols_visitant, ps$gols_local)
+    res <- ifelse(gf > gc, "V", ifelse(gf == gc, "E", "D"))
+    rival <- ifelse(a_casa, ps$visitant_curt, ps$local_curt)
+    rival_escut <- ifelse(a_casa, ps$visitant_escut, ps$local_escut)
+    bolles <- paste0(sprintf('<span class="bolla %s" title="%s %d-%d %s">%s</span>', res,
+                             ifelse(a_casa, "vs", "a"), as.integer(gf), as.integer(gc), rival, res), collapse = "")
+    files <- paste0(sprintf('<div class="mini"><span class="dt">%s</span><span class="cf">%s</span>%s<span class="nm">%s</span><span class="res">%d-%d</span><span class="bolla %s">%s</span></div>',
+                            data_curta(ps$data), ifelse(a_casa, "C", "F"), map_chr(rival_escut, img_escut), rival,
+                            as.integer(gf), as.integer(gc), res, res), collapse = "")
+    paste0('<div><h4>', img_escut(eq$escut), '<span class="nm">', eq$curt, '</span><span class="bolles">', bolles, '</span></h4>',
+           files, '</div>')
+  }
+
+  h2h <- previs %>%
+    filter((es_equip(local_id, local, id_lo, m$homeTeam.name) & es_equip(visitant_id, visitant, id_vi, m$awayTeam.name)) |
+           (es_equip(local_id, local, id_vi, m$awayTeam.name) & es_equip(visitant_id, visitant, id_lo, m$homeTeam.name))) %>%
+    arrange(desc(data)) %>% head(4)
+  html_h2h <- if (nrow(h2h) == 0) '<p class="buit-forma">No s\'han enfrontat en aquesta competició en les temporades disponibles.</p>' else
+    paste0(sprintf('<div class="mini"><span class="dt">%s</span><span class="eq loc"><span>%s</span>%s</span><span class="res">%d-%d</span><span class="eq">%s<span>%s</span></span></div>',
+                   data_curta(h2h$data), h2h$local_curt, map_chr(h2h$local_escut, img_escut),
+                   as.integer(h2h$gols_local), as.integer(h2h$gols_visitant),
+                   map_chr(h2h$visitant_escut, img_escut), h2h$visitant_curt), collapse = "")
+
+  paste0('<div class="forma">', columna_equip(id_lo, m$homeTeam.name), columna_equip(id_vi, m$awayTeam.name), '</div>',
+         '<div class="h2h"><h4>Últims enfrontaments directes</h4>', html_h2h, '</div>',
+         '<p class="llegenda" style="margin:10px 0 0">Partits d\'aquesta competició jugats abans d\'aquest partit. C: a casa, F: a fora. V: victòria, E: empat, D: derrota (el més recent, primer).</p>')
 }
 
 # ---------- Targetes de partits ----------
@@ -576,10 +1059,13 @@ html_targetes <- function(a) {
       caixa_tick, caixa_real,
       '</div></div>',
 
-      # Desplegable amb el mapa de probabilitat
-      '<details class="desplegable"><summary><span class="xevro"></span>RESULTATS</summary>',
-      html_mapa(p),
-      '</details>',
+      # Desplegables: mapa de probabilitat i forma / H2H
+      '<div class="pestanyes">',
+      sprintf('<button type="button" class="pestanya" data-panell="m-%s-%s"><span class="xevro"></span>RESULTAT EXACTE</button>', a$codi, a$jornada$id[i]),
+      sprintf('<button type="button" class="pestanya" data-panell="f-%s-%s"><span class="xevro"></span>FORMA I H2H</button>', a$codi, a$jornada$id[i]),
+      '</div>',
+      sprintf('<div class="panell" id="m-%s-%s">', a$codi, a$jornada$id[i]), html_mapa(p), '</div>',
+      sprintf('<div class="panell" id="f-%s-%s">', a$codi, a$jornada$id[i]), html_forma(a, i), '</div>',
       '</div>'
     )
   })
@@ -588,12 +1074,170 @@ html_targetes <- function(a) {
 }
 
 # ---------- Descàrrega i anàlisi de les competicions ----------
+historic_desat <- llegir_historic(fitxer_historic)
+
+magatzem <- new.env()
+magatzem$passades <- llegir_csv(fitxer_passades, columnes_passades)
+magatzem$estat    <- llegir_csv(fitxer_passades_estat, columnes_estat)
+
 resultats <- imap(lligues, function(nom, codi) {
   tryCatch({
     d <- obtenir_partits(codi)
-    c(list(nom = nom, codi = codi, emblema = d$emblema, error = NULL), analitzar(d$partits))
+    # Temporades anteriors que encara no s'hagin descarregat (si falla, la web es fa igualment)
+    any_actual <- suppressWarnings(as.integer(substr(d$partits$season.startDate[1], 1, 4)))
+    if (!is.na(any_actual)) tryCatch(descarregar_passades(codi, any_actual), error = function(e) NULL)
+    c(list(nom = nom, codi = codi, emblema = d$emblema, error = NULL),
+      analitzar(d$partits, codi, historic_desat$id[historic_desat$lliga == codi],
+                magatzem$passades %>% filter(lliga == codi)))
   }, error = function(e) list(nom = nom, codi = codi, emblema = NULL, error = conditionMessage(e)))
 })
+
+# ---------- Històric: s'actualitza i es desa ----------
+historic <- actualitzar_historic(
+  historic_desat,
+  bind_rows(c(list(historic_buit), unname(map(resultats, "historic_nou")))),
+  bind_rows(c(list(tibble(lliga = character(), id = numeric(), res_local = numeric(), res_visitant = numeric())),
+              unname(map(resultats, "resultats_api"))))
+)
+# (només les competicions actives: les que s'han tret de la llista ja no es guarden)
+write.csv(magatzem$passades %>% filter(lliga %in% names(lligues)) %>% arrange(lliga, any, utcDate), fitxer_passades, row.names = FALSE, fileEncoding = "UTF-8")
+write.csv(magatzem$estat %>% filter(lliga %in% names(lligues)) %>% arrange(lliga, any), fitxer_passades_estat, row.names = FALSE, fileEncoding = "UTF-8")
+historic <- historic %>% filter(lliga %in% names(lligues))
+write.csv(historic, fitxer_historic, row.names = FALSE, fileEncoding = "UTF-8")
+
+# Encert mitjà de cada competició a la temporada actual (per a la capçalera de prediccions)
+resultats <- map(resultats, function(r) {
+  h <- historic %>% filter(lliga == r$codi, temporada == coalesce(r$temporada, ""), !is.na(encert))
+  r$encert <- list(n = nrow(h), encerts = sum(h$encert))
+  r
+})
+
+# ---------- Pàgina de l'històric ----------
+classe_encert <- function(x) ifelse(x >= 0.6, "alt", ifelse(x >= 0.45, "mig", "baix"))
+
+html_taula_historic <- function(d, info_lligues) {
+  # d: pronòstics acabats d'un mateix any d'inici de temporada
+  per_cela <- d %>%
+    group_by(lliga, temporada, etiqueta) %>%
+    summarise(n = n(), enc = sum(encert), retro = all(origen == "retroactiu"),
+              ordre = min(ordre_col), .groups = "drop")
+  columnes <- per_cela %>% group_by(etiqueta) %>% summarise(o = min(ordre), .groups = "drop") %>%
+    arrange(o) %>% pull(etiqueta)
+  totals <- d %>% group_by(lliga, temporada) %>%
+    summarise(n = n(), enc = sum(encert), .groups = "drop") %>%
+    left_join(info_lligues, by = "lliga") %>%
+    arrange(coalesce(ordre, 999), lliga)
+  temporada_principal <- names(sort(table(d$temporada), decreasing = TRUE))[1]
+
+  files <- map_chr(seq_len(nrow(totals)), function(i) {
+    t <- totals[i, ]
+    nom <- coalesce(t$nom, t$lliga)
+    if (t$temporada != temporada_principal) nom <- paste0(nom, " (", t$temporada, ")")
+    celes <- map_chr(columnes, function(col) {
+      c <- per_cela %>% filter(lliga == t$lliga, temporada == t$temporada, etiqueta == col)
+      if (nrow(c) == 0) return('<td class="buit">–</td>')
+      sprintf('<td class="%s" title="%d de %d encerts%s">%s%s</td>',
+              classe_encert(c$enc / c$n), as.integer(c$enc), c$n,
+              if (c$retro) " (calculat a posteriori)" else "",
+              percent(c$enc / c$n, accuracy = 1), if (c$retro) "*" else "")
+    })
+    sprintf('<tr><th class="nom-lliga">%s<span>%s</span></th>%s<td class="total %s" title="%d de %d encerts">%s</td></tr>',
+            if (!is.na(t$emblema) && t$emblema != "") sprintf('<img src="%s">', t$emblema) else "",
+            nom, paste(celes, collapse = ""), classe_encert(t$enc / t$n),
+            as.integer(t$enc), t$n, percent(t$enc / t$n, accuracy = 1))
+  })
+
+  paste0('<h2>Temporada ', temporada_principal, '</h2>',
+         '<div class="desplacable"><table class="historic"><thead><tr><th class="nom-lliga">Competició</th>',
+         paste0('<th>', columnes, '</th>', collapse = ""), '<th>Total</th></tr></thead><tbody>',
+         paste(files, collapse = ""), '</tbody></table></div>')
+}
+
+# Qualitat de les probabilitats (no només si l'opció més probable encerta)
+html_qualitat <- function(d, info_lligues) {
+  if (nrow(d) == 0) return("")
+  files <- d %>%
+    mutate(s = p1 + px + p2, p1 = p1 / s, px = px / s, p2 = p2 / s) %>%   # pronòstics antics: matriu 0-10 sense normalitzar
+    group_by(lliga, temporada, model) %>%
+    group_modify(~ as_tibble(as.list(metriques(cbind(.x$p1, .x$px, .x$p2), .x$real)))) %>%
+    ungroup() %>%
+    left_join(info_lligues, by = "lliga") %>%
+    arrange(desc(temporada), coalesce(ordre, 999), model)
+  ref <- metriques(matrix(1/3, nrow(d), 3), d$real)
+  cos <- paste0(sprintf('<tr><th class="nom-lliga">%s</th><td>%s</td><td>%s</td><td class="num">%d</td><td class="num">%s</td><td class="num">%.3f</td><td class="num">%.3f</td><td class="num">%.3f</td></tr>',
+                        coalesce(files$nom, files$lliga), files$temporada, files$model, as.integer(files$partits),
+                        percent(files$encert, accuracy = 0.1), files$brier, files$logloss, files$rps), collapse = "")
+  paste0('<h2>Qualitat de les probabilitats</h2>',
+         '<p class="llegenda">El percentatge d\'encert només mira si l\'opció més probable ha sortit. Aquestes mesures valoren totes les probabilitats: ',
+         'com més baixes, millor. <b>Brier</b>: error quadràtic de les tres probabilitats. <b>Log loss</b>: penalitza molt donar poca probabilitat al resultat que surt. ',
+         '<b>RPS</b>: com el Brier, però tenint en compte que 1, X i 2 van en ordre. La darrera fila és la referència de no saber res (1/3 a cada resultat).</p>',
+         '<div class="desplacable"><table class="historic qualitat"><thead><tr><th class="nom-lliga">Competició</th><th>Temporada</th><th>Model</th>',
+         '<th>Partits</th><th>Encert 1X2</th><th>Brier</th><th>Log loss</th><th>RPS</th></tr></thead><tbody>', cos,
+         sprintf('<tr class="referencia"><td>Referència: 1/3 a cada resultat</td><td></td><td></td><td class="num">%d</td><td class="num">–</td><td class="num">%.3f</td><td class="num">%.3f</td><td class="num">%.3f</td></tr>',
+                 nrow(d), ref["brier"], ref["logloss"], ref["rps"]),
+         '</tbody></table></div>')
+}
+
+html_pagina_historic <- function(historic, resultats) {
+  info_lligues <- tibble(
+    lliga = names(lligues), nom = unname(lligues), ordre = seq_along(lligues),
+    emblema = map_chr(names(lligues), function(c) {
+      e <- resultats[[c]]$emblema; if (is.null(e)) NA_character_ else e })
+  )
+  d <- historic %>% filter(!is.na(encert), lliga %in% names(lligues)) %>% mutate(any_inici = substr(temporada, 1, 4))
+  taules <- if (nrow(d) == 0) '<p>Encara no hi ha cap partit pronosticat que s\'hagi acabat.</p>' else
+    paste(map_chr(sort(unique(d$any_inici), decreasing = TRUE),
+                  ~ html_taula_historic(d %>% filter(any_inici == .x), info_lligues)), collapse = "")
+  qualitat <- html_qualitat(d, info_lligues)
+  logo <- if (file.exists("logo.png"))
+    sprintf('<a href="%s"><img class="logo" src="%s" alt="BSPrediccions"></a>', pagina_principal, knitr::image_uri("logo.png")) else
+    sprintf('<a href="%s"><b>BSPrediccions</b></a>', pagina_principal)
+
+  paste0('<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8">',
+'<meta name="viewport" content="width=device-width, initial-scale=1">',
+'<title>BSPrediccions · Històric</title><style>
+body { background:#fff; color:#202124; font-family:"Google Sans",Roboto,"Segoe UI",Arial,sans-serif; max-width:1100px; margin:0 auto; padding:24px; }
+a { color:#1a73e8; }
+.cap { display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid #dadce0; padding-bottom:12px; }
+.cap .logo { height:58px; width:auto; }
+.cap .tornar { padding:7px 16px; border:1px solid #dadce0; border-radius:18px; text-decoration:none; color:#202124; font-size:14px; }
+.cap .tornar:hover { background:#f1f3f4; }
+h1 { font-size:24px; font-weight:500; margin:28px 0 6px; }
+h2 { font-size:20px; font-weight:500; border-bottom:1px solid #dadce0; padding-bottom:8px; margin-top:36px; }
+p { color:#3c4043; }
+.llegenda { font-size:13px; color:#5f6368; }
+.desplacable { overflow-x:auto; }
+table.historic { border-collapse:collapse; font-size:13px; white-space:nowrap; }
+table.historic th, table.historic td { padding:7px 8px; border-bottom:1px solid #ececec; text-align:center; }
+table.historic thead th { color:#5f6368; font-weight:500; border-bottom:1px solid #dadce0; }
+table.historic .nom-lliga { position:sticky; left:0; background:#fff; text-align:left; font-weight:500; }
+table.historic .nom-lliga img { width:22px; height:22px; object-fit:contain; vertical-align:middle; margin-right:8px; }
+td.alt  { background:#e6f4ea; color:#188038; }
+td.mig  { background:#fef7e0; color:#b06000; }
+td.baix { background:#fce8e6; color:#d93025; }
+td.buit { color:#bdc1c6; }
+td.total { font-weight:700; border-left:1px solid #dadce0; }
+table.qualitat td, table.qualitat th { padding:7px 12px; }
+table.qualitat td.num { text-align:right; font-variant-numeric: tabular-nums; }
+tr.referencia td { color:#80868b; font-style:italic; }
+.actualitzat { text-align:center; font-size:11.5px; color:#80868b; margin:40px 0 8px; }
+</style></head><body>',
+'<div class="cap">', logo, sprintf('<a class="tornar" href="%s" onclick="if (document.referrer && document.referrer.indexOf(location.origin) === 0) { history.back(); return false; }">&larr; Prediccions</a>', pagina_principal), '</div>',
+'<h1>Històric de resultats</h1>',
+'<p class="llegenda">Percentatge de partits de cada jornada en què el pronòstic 1X2 (l\'opció més probable entre victòria local, empat i victòria visitant) ha coincidit amb el resultat final. ',
+'Columnes: jornades (J1, J2...) i eliminatòries (PO: play-off, 8a: vuitens, 4ts: quarts, SF: semifinals, F: final; ·1 anada, ·2 tornada). ',
+'<b>*</b> Jornades calculades a posteriori, amb el mateix criteri que els pronòstics de la web (només amb els partits jugats abans de la jornada). ',
+'Passa el ratolí per sobre d\'una casella per veure quants partits s\'han encertat. ',
+'<span style="color:#188038">Verd</span>: &ge; 60 %; <span style="color:#b06000">taronja</span>: 45-60 %; <span style="color:#d93025">vermell</span>: &lt; 45 %.</p>',
+taules,
+qualitat,
+'<p class="llegenda" style="margin-top:28px">Això no són consells d\'apostes. Només per a majors de 18 anys. El joc és un risc: <a href="https://www.juegoseguro.es" target="_blank" rel="noopener">juegoseguro.es</a>.</p>',
+'<div class="actualitzat">Dades actualitzades per últim cop: ', text_actualitzacio, '</div>',
+'</body></html>')
+}
+
+text_actualitzacio <- format(with_tz(moment_actualitzacio, "Europe/Madrid"), "%d/%m/%Y a les %H:%M")
+writeLines(html_pagina_historic(historic, resultats), file.path(dir_web, pagina_historic), useBytes = TRUE)
 ```
 
 ```{r index, results='asis'}
@@ -608,6 +1252,22 @@ cat('<nav class="index">', logo, '<div class="botons">', paste(enllacos, collaps
 ```
 
 ```{r competicions, results='asis'}
+# Títol de prediccions amb l'avís legal i l'encert mitjà de la competició al costat
+# Missatges basats en els que la DGOJ exigeix a la publicitat del joc des del 5/12/2026
+# (Resolució de 18/09/2026, BOE 6/10/2026): "El joc és un risc", "Només per a majors de 18 anys"
+# i la referència a www.juegoseguro.es.
+capcalera_prediccions <- function(titol, r) {
+  encert <- if (!is.null(r$encert) && r$encert$n > 0)
+    sprintf('<span class="encert-mitja">Encert mitjà del pronòstic 1X2 a %s (temporada %s): %s</span>(%d de %d partits; <a href="%s">veure l\'històric</a>)',
+            r$nom, r$temporada, percent(r$encert$encerts / r$encert$n, accuracy = 1),
+            as.integer(r$encert$encerts), r$encert$n, pagina_historic) else ""
+  paste0('<div class="capcalera-pred"><h2>', titol, '</h2>',
+         '<p class="avis-legal">Pronòstics estadístics orientatius: <b>no són consells d\'apostes</b> i no ens fem responsables de l\'ús que en facis. ',
+         'Aposta només el que et puguis permetre perdre. Només per a majors de 18 anys. El joc és un risc: ',
+         '<a href="https://www.juegoseguro.es" target="_blank" rel="noopener">juegoseguro.es</a>.',
+         encert, '</p></div>')
+}
+
 # Contingut d'una competició
 html_seccio <- function(r) {
   html <- sprintf('<div class="lliga">%s<span>%s</span></div>',
@@ -618,10 +1278,14 @@ html_seccio <- function(r) {
 
   html <- paste0(html, '<h2>Classificació i força ofensiva i defensiva</h2>', html_taula(r))
 
-  if (is.null(r$titol_jornada) || length(r$prediccions) == 0)
-    return(paste0(html, '<h2>Prediccions</h2><p class="avis">No hi ha partits pendents per pronosticar.</p>'))
+  hi_ha_prediccions <- !is.null(r$titol_jornada) && length(r$prediccions) > 0
+  html <- paste0(html, capcalera_prediccions(
+    if (hi_ha_prediccions) paste("Prediccions:", r$titol_jornada) else "Prediccions", r))
 
-  html <- paste0(html, sprintf('<h2>Prediccions: %s</h2>', r$titol_jornada), html_targetes(r))
+  if (!hi_ha_prediccions)
+    return(paste0(html, '<p class="avis">No hi ha partits pendents per pronosticar.</p>'))
+
+  html <- paste0(html, html_targetes(r))
   if (r$sense_dades > 0)
     html <- paste0(html, sprintf('<p class="llegenda">%d partit(s) sense pronòstic perquè algun equip encara no té partits jugats.</p>',
                                  r$sense_dades))
@@ -633,6 +1297,20 @@ html_seccio <- function(r) {
 for (r in resultats) {
   cat(sprintf('\n\n<section class="seccio" id="%s">\n%s\n</section>\n\n', tolower(r$codi), html_seccio(r)))
 }
+```
+
+```{r peu, results='asis'}
+# Peu de pàgina (es veu a totes les competicions)
+cat('<footer class="peu"><div class="peu-cols">',
+    '<div><h3>BSPrediccions</h3><p>Pronòstics de futbol fets amb un model estadístic (', model_actual,
+    ') a partir dels gols marcats i encaixats aquesta temporada. Dades: ',
+    '<a href="https://www.football-data.org" target="_blank" rel="noopener">football-data.org</a>.</p></div>',
+    '<div><h3>Més</h3><ul>',
+    sprintf('<li><a href="%s">Històric de resultats i percentatge d\'encert</a></li>', pagina_historic),
+    '<li><a href="https://www.juegoseguro.es" target="_blank" rel="noopener">Joc segur (juegoseguro.es)</a></li>',
+    '</ul></div></div>',
+    '<div class="actualitzat">Dades actualitzades per últim cop: ', text_actualitzacio, '</div>',
+    '</footer>\n', sep = "")
 ```
 
 ```{js, echo=FALSE}
@@ -664,5 +1342,13 @@ for (r in resultats) {
   espai();
 
   mostra(location.hash.slice(1));
+
+  // Desplegables de cada partit (RESULTATS i FORMA I H2H): cada botó obre o tanca el seu panell
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.pestanya');
+    if (!b) return;
+    var obert = document.getElementById(b.dataset.panell).classList.toggle('obert');
+    b.classList.toggle('oberta', obert);
+  });
 })();
 ```
