@@ -12,13 +12,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write            # per poder desar l'historial i les temporades anteriors al repositori
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false  # no tallar una execució a mitges (podria deixar l'historial sense desar)
 
 jobs:
   publicar:
@@ -57,11 +57,26 @@ jobs:
       - name: Generar l'informe
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          BSP_DIR_WEB: _site            # on es desa historic.html (la mateixa carpeta que index.html)
+          BSP_PAGINA_PRINCIPAL: index.html
         run: |
           rmarkdown::render("analisi_resultats.Rmd",
                             output_file = "index.html",
                             output_dir = "_site")
         shell: Rscript {0}
+
+      - name: Desar l'historial i les temporades anteriors
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historic_prediccions.csv temporades_passades.csv temporades_passades_estat.csv
+          if git diff --cached --quiet; then
+            echo "Sense canvis"
+          else
+            git commit -m "Actualitza l'historial i les temporades anteriors"
+            git pull --rebase
+            git push
+          fi
 
       - name: Preparar la web
         uses: actions/upload-pages-artifact@v3
