@@ -1,0 +1,202 @@
+body {
+  background: #ffffff;
+  color: #202124;
+  font-family: "Google Sans", Roboto, "Segoe UI", Arial, sans-serif;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+h1.title { display: none; }   /* el títol ja el fa el logo del menú */
+h2 { font-size: 20px; font-weight: 500; border-bottom: 1px solid #dadce0; padding-bottom: 8px; margin-top: 36px; }
+p, li { color: #3c4043; }
+a { color: #1a73e8; }
+
+/* ---------- Menú fix de dalt i capçalera de cada competició ---------- */
+.index { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center;
+         gap: 24px; padding: 8px 24px; background: #ffffff;
+         border-bottom: 1px solid #dadce0; box-shadow: 0 2px 8px rgba(60,64,67,0.10); }
+.index .logo { flex-shrink: 0; display: flex; align-items: center; }
+.index .logo img { height: 58px; width: auto; border-radius: 0; }
+.index .botons { display: flex; flex-wrap: wrap; gap: 10px; }
+.index a { display: flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid #dadce0;
+           border-radius: 18px; text-decoration: none; color: #202124; font-size: 14px; }
+.index a:hover { background: #f1f3f4; }
+.index a.activa { background: #2e7d32; border-color: #2e7d32; color: #ffffff; font-weight: 600; }
+.index .botons img { width: 20px; height: 20px; object-fit: contain; border-radius: 0; }
+@media (max-width: 750px) {
+  .index { gap: 12px; padding: 6px 12px; }
+  .index .logo img { height: 44px; }
+  .index .botons { gap: 6px; }
+  .index a { padding: 5px 10px; font-size: 13px; }
+}
+body { padding-top: 90px; }
+.seccio { display: none; }
+.seccio.activa { display: block; }
+.lliga { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 500; padding: 10px 0; }
+.lliga img { width: 40px; height: 40px; object-fit: contain; border-radius: 0; }
+.avis { color: #b06000; }
+
+/* ---------- Taula de classificació i força ofensiva / defensiva ---------- */
+table.taula-fosca { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.taula-fosca th { color: #5f6368; font-weight: 500; padding: 10px; border-bottom: 1px solid #dadce0; }
+table.taula-fosca td { padding: 8px 10px; border-bottom: 1px solid #ececec; }
+table.taula-fosca tr:hover td { background: #f8f9fa; }
+.equip { display: flex; align-items: center; gap: 12px; }
+.desplacable { overflow-x: auto; }
+.equip span { white-space: nowrap; }
+.equip img { width: 26px; height: 26px; object-fit: contain; border-radius: 0; }
+.bo { color: #188038; font-weight: 600; }
+.dolent { color: #d93025; font-weight: 600; }
+.llegenda { font-size: 13px; color: #5f6368; }
+
+/* ---------- Targetes de partits ---------- */
+.graella { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #dadce0; }
+@media (max-width: 750px) { .graella { grid-template-columns: 1fr; } }
+.partit { padding: 18px 20px; border-bottom: 1px solid #dadce0; min-width: 0; }
+.partit:nth-child(odd) { border-right: 1px solid #dadce0; }
+@media (max-width: 750px) { .partit:nth-child(odd) { border-right: none; } }
+.cos { display: flex; align-items: stretch; }
+.equips { flex: 1; min-width: 0; padding-right: 18px; border-right: 1px solid #dadce0; }
+.fila { display: flex; align-items: center; gap: 14px; height: 50px; font-size: 21px; }
+.fila img { width: 36px; height: 36px; object-fit: contain; border-radius: 0; }
+.fila .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fila.perd { color: #80868b; }
+.guanyador { white-space: nowrap; font-size: 14px; color: #188038; font-weight: 600; margin-left: 4px; }
+.pron-empat { font-size: 13px; color: #5f6368; margin-top: 2px; }
+.barra { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin-top: 12px; font-size: 12px; }
+.barra div { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; color: #202124; font-weight: 600; }
+.b1 { background: #8ab4f8; } .bx { background: #dadce0; } .b2 { background: #fdd663; }
+.probable { display: flex; align-items: flex-start; justify-content: center; gap: 12px; margin-top: 12px; }
+.probable .etiq { font-size: 16px; color: #3c4043; line-height: 34px; }
+.marcador { display: flex; flex-direction: column; align-items: center; }
+.caselles { display: flex; gap: 6px; }
+.caselles span { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+                 border: 1px solid #bdc1c6; border-radius: 6px; font-size: 18px; font-weight: 600; color: #202124; }
+.marcador .prob { font-size: 12px; color: #5f6368; margin-top: 4px; }
+.info { width: 150px; flex-shrink: 0; padding-left: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.info .estat { font-size: 13px; letter-spacing: 1px; color: #3c4043; }
+.info .estat.viu { color: #d93025; font-weight: 600; }
+.info .hora { font-size: 19px; line-height: 1.35; }
+.info .sense-hora { font-size: 13px; color: #5f6368; }
+.caixa { border: 1px solid; border-radius: 6px; padding: 4px 10px; font-size: 14px; font-weight: 600; max-width: 100%;
+         display: flex; align-items: center; gap: 6px; }
+.caixa .text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.caixa.encert { color: #188038; border-color: #188038; background: #e6f4ea; }
+.caixa.error  { color: #d93025; border-color: #d93025; background: #fce8e6; }
+.caixa.real   { color: #202124; border-color: #bdc1c6; font-size: 16px; letter-spacing: 1px; }
+
+@media (max-width: 750px) {
+  .partit { padding: 16px 12px; }
+  .equips { padding-right: 10px; }
+  .fila { font-size: 18px; gap: 10px; height: 44px; }
+  .fila img { width: 30px; height: 30px; }
+  .fila .nom { min-width: 48px; }
+  .guanyador { font-size: 12px; }
+  .info { width: 112px; padding-left: 10px; }
+  .info .hora { font-size: 16px; }
+  .barra { font-size: 11px; }
+}
+
+/* ---------- Desplegables de cada partit (RESULTATS i FORMA I H2H) ---------- */
+.pestanyes { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 14px; }
+.pestanya { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 12px;
+            font: inherit; font-size: 14px; letter-spacing: 1px; color: #3c4043; user-select: none; }
+.xevro { width: 30px; height: 22px; border: 1px solid #bdc1c6; border-radius: 6px; position: relative; flex-shrink: 0; }
+.xevro::after { content: ""; position: absolute; left: 10px; top: 4px; width: 7px; height: 7px;
+                border-right: 2px solid #3c4043; border-bottom: 2px solid #3c4043; transform: rotate(45deg); transition: transform .15s; }
+.pestanya.oberta .xevro::after { transform: rotate(-135deg); top: 8px; }
+.pestanya:hover .xevro { background: #f1f3f4; }
+.panell { display: none; margin-top: 12px; }
+.panell.obert { display: block; }
+.panell img.mapa { display: block; width: 100%; max-width: 480px; margin: 0 auto; border-radius: 10px; border: 1px solid #ececec; }
+
+/* Forma (últims 5 partits) i H2H (últims 4 enfrontaments) */
+.forma { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 750px) { .forma { grid-template-columns: 1fr; } }
+.panell h4 { font-size: 13px; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; color: #202124; }
+.panell h4 img, .mini img { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
+.panell h4 .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bolles { display: flex; gap: 3px; margin-left: auto; }
+.bolla { width: 18px; height: 18px; border-radius: 4px; font-size: 11px; font-weight: 700; color: #fff;
+         display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.bolla.V { background: #188038; } .bolla.E { background: #9aa0a6; } .bolla.D { background: #d93025; }
+.mini { display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px solid #f1f3f4; color: #3c4043; }
+.mini .dt { color: #80868b; width: 60px; flex-shrink: 0; }
+.mini .cf { color: #80868b; width: 12px; flex-shrink: 0; }
+.mini .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.mini .res { font-weight: 600; white-space: nowrap; }
+.h2h { margin-top: 16px; }
+.h2h .mini .loc { justify-content: flex-end; text-align: right; }
+.h2h .mini .eq { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.h2h .mini .eq span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.h2h .mini .res { width: 40px; text-align: center; flex-shrink: 0; }
+.buit-forma { font-size: 12.5px; color: #80868b; margin: 4px 0; }
+
+.probable.p-exacte { margin: 0 0 14px; }
+
+/* Còrners: qui en farà més, esperats, total i últims partits */
+.corners { display: flex; flex-direction: column; }
+.c-seccio { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #5f6368; margin: 4px 0 6px; }
+.corners .forma { margin-top: 2px; }
+.fila.c-fila { height: 40px; font-size: 17px; }
+.fila.c-fila img { width: 26px; height: 26px; }
+.c-caselles span { width: auto; min-width: 34px; padding: 0 6px; font-size: 16px; }
+.c-real-fila { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.c-total { text-align: center; font-size: 13px; color: #5f6368; margin: 10px 0 16px; padding-bottom: 12px; border-bottom: 1px solid #f1f3f4; }
+
+/* ---------- Capçalera de prediccions amb l'avís legal ---------- */
+.capcalera-pred { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 24px;
+                  border-bottom: 1px solid #dadce0; padding-bottom: 8px; margin-top: 36px; margin-bottom: 0; }
+.capcalera-pred h2 { border: none; margin: 0; padding: 0; }
+.avis-legal { font-size: 11.5px; line-height: 1.45; color: #5f6368; margin: 0; max-width: 600px; }
+.avis-legal .encert-mitja { display: block; margin-top: 3px; color: #202124; font-weight: 600; }
+
+/* ---------- Peu de pàgina ---------- */
+.peu { margin-top: 56px; border-top: 1px solid #dadce0; padding-top: 24px; }
+.peu-cols { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+.peu-cols > div { min-width: 220px; flex: 1; }
+.peu h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; color: #202124; }
+.peu p { font-size: 13px; margin: 0; }
+.peu ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.9; }
+.actualitzat { text-align: center; font-size: 11.5px; color: #80868b; margin: 28px 0 8px; }
+
+/* ---------- Pàgines de competició i de partit ---------- */
+.enllac-partit { margin-top: 12px; font-size: 13px; }
+.enllac-partit a { text-decoration: none; }
+.molla { font-size: 13px; color: #5f6368; margin: 0 0 8px; }
+.molla a { color: #5f6368; }
+h1.titol-pagina { font-size: 26px; font-weight: 500; margin: 6px 0 10px; }
+.intro-partit { font-size: 15px; line-height: 1.55; color: #3c4043; margin: 0 0 18px; max-width: 820px; }
+.partit-sol .graella { grid-template-columns: 1fr; }
+.partit-sol .partit:nth-child(odd) { border-right: none; }
+
+/* Imatge "Menú de la jornada" */
+.imatge-jornada { display: block; width: 100%; max-width: 340px; margin: 8px auto 0; border: 1px solid #dadce0; border-radius: 8px; cursor: zoom-in; }
+.avis-combinada { text-align: center; font-size: 12.5px; font-weight: 600; color: #3c4043; margin: 10px auto 0; max-width: 340px; }
+.index .logo a { border: none; padding: 0; border-radius: 0; background: none; }
+
+/* Pàgina del partit: seccions fixes (sense desplegables) */
+.seccio-fixa { margin-top: 26px; }
+.seccio-fixa h2 { margin: 0 0 14px; }
+
+/* Pàgina "Cómo funciona" */
+.metode { max-width: 780px; }
+.metode p, .metode li { font-size: 15.5px; line-height: 1.6; }
+.metode h2 { margin-top: 30px; }
+.xifres { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0 6px; }
+.xifres div { flex: 1; min-width: 170px; border: 1px solid #dadce0; border-radius: 10px; padding: 14px 16px; }
+.xifres b { display: block; font-size: 30px; color: #2e7d32; }
+.xifres span { font-size: 13px; color: #5f6368; }
+
+/* Simulació de la temporada */
+table.simulacio td, table.simulacio th { text-align: center; }
+table.simulacio td.p-zona { font-weight: 600; min-width: 64px; border-bottom: 1px solid #fff; }
+
+/* Fletxes de la classificació */
+.puja { color: #188038; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.baixa { color: #d93025; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.igual { color: #9aa0a6; font-size: 13px; font-weight: 700; }
+/* Ambos marcan i gràfics de la pàgina del partit */
+.barra-ambdos { max-width: 560px; }
+.b-si { background: #8ab4f8; } .b-no { background: #dadce0; }
+img.grafic { display: block; width: 100%; max-width: 760px; margin: 6px 0 14px; }
