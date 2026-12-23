@@ -39,6 +39,8 @@ jobs:
     steps:
       - name: Baixar el repositori
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # sempre l'última versió, encara que hagi fet cua
 
       - name: Comprovar les claus
         run: |
