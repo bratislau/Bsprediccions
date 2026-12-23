@@ -2207,6 +2207,11 @@ if (url_base != "") {
 }
 ```
 
+```{r telegram, include=FALSE}
+source("telegram.R", encoding = "UTF-8")
+enviar_imatges_telegram(resultats, historic)
+```
+
 ```{js, echo=FALSE}
 // Mostra només la competició triada al menú (i la recorda a l'adreça, p. ex. #pl)
 (function () {
