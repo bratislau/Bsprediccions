@@ -28,6 +28,8 @@ jobs:
       # Les claus NO s'escriuen aquí: surten de Settings > Secrets and variables > Actions
       FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
       HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       BSP_DIR_WEB: _site
       BSP_PAGINA_PRINCIPAL: index.html
       BSP_URL_BASE: https://bspredict.com
