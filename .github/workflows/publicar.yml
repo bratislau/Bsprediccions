@@ -2,23 +2,49 @@ name: Publicar la web
 
 on:
   schedule:
-    - cron: "23 6,12,18,22 * * *"   # quatre vegades al dia (hora UTC)
+    # La web s'actualitza cada 90 minuts. GitHub sovint endarrereix o se salta execucions programades:
+    # per això es mira cada 15 minuts si ja toca, i si no toca, l'execució s'acaba en uns segons.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:                 # botó "Run workflow"
   push:
     branches: [main, master]
-    paths: ["**.Rmd", "**.R", "estil.css", "logo.png", "fonts/**", ".github/workflows/publicar.yml"]
+    paths: ["**.Rmd", "**.R", "estil.css", "logo.png", "favicon.*", "apple-touch-icon.png", "fonts/**", ".github/workflows/publicar.yml"]
 
 permissions:
   contents: write     # per desar els històrics al repositori
   pages: write        # per publicar a GitHub Pages
   id-token: write
 
-concurrency:          # mai dues execucions alhora
-  group: publicar
-  cancel-in-progress: false
-
 jobs:
+  # Decideix si toca actualitzar. A mà (Run workflow) o en pujar fitxers, sempre; per horari, només si fa
+  # 75 minuts o més de l'última actualització desada (75 + el que triga a generar-se = uns 90 minuts).
+  comprovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      toca: ${{ steps.temps.outputs.toca }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 50
+      - id: temps
+        env:
+          ESDEVENIMENT: ${{ github.event_name }}
+          MINUTS: "75"
+        run: |
+          ultima=$(git log -1 --author="github-actions" --format=%ct)
+          fa=$(( ( $(date +%s) - ${ultima:-0} ) / 60 ))
+          if [ "$ESDEVENIMENT" != "schedule" ] || [ "$fa" -ge "$MINUTS" ]; then toca=true; else toca=false; fi
+          echo "Última actualització: fa $fa minuts. Toca actualitzar: $toca"
+          echo "toca=$toca" >> "$GITHUB_OUTPUT"
+
   publicar:
+    needs: comprovar
+    if: needs.comprovar.outputs.toca == 'true'
+    concurrency:          # mai dues publicacions alhora
+      group: publicar
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment:
